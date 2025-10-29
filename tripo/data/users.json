@@ -1,0 +1,82 @@
+[
+    {
+        "id": 1,
+        "full_name": "Vishal",
+        "username": "vishal7@gmail.com",
+        "email": "vishal7@gmail.com",
+        "password": "fcac811b653fbb81e6f2afea7741d0acdcef55512781ee92e033b51a9d22e08b",
+        "created_at": "2025-10-29T05:44:07.228691"
+    },
+    {
+        "id": 2,
+        "full_name": "vishal07",
+        "username": "vishal07@gmail.com",
+        "email": "vishal07@gmail.com",
+        "password": "d3cb13927f010717f485a60efc0bbf4d1b05ca491509032ff0eedc2a6f9471ce",
+        "created_at": "2025-10-29T05:45:34.101031"
+    },
+    {
+        "id": 3,
+        "full_name": "vishruthi",
+        "username": "vishruthi_11",
+        "email": "vishruthi1126@gmail.com",
+        "password": "fcac811b653fbb81e6f2afea7741d0acdcef55512781ee92e033b51a9d22e08b",
+        "created_at": "2025-10-29T05:47:13.474826"
+    },
+    {
+        "id": 4,
+        "full_name": "antony",
+        "username": "antony05",
+        "email": "anto@gmail.com",
+        "password": "79858db4766d3fa1ba4d02c4a477e5946c612e97957b6091877127d4ed2a4484",
+        "created_at": "2025-10-29T05:48:06.305748"
+    },
+    {
+        "id": 5,
+        "full_name": "sujit",
+        "username": "sujit2",
+        "email": "123@gmail.com",
+        "password": "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
+        "created_at": "2025-10-29T08:03:33.388174"
+    },
+    {
+        "id": 6,
+        "full_name": "vishalv",
+        "username": "vishalv",
+        "email": "vishalv@gmail.com",
+        "password": "35a84283b549152c502e2acfdca718f578274bf18b744f8ae21df2390604f4bf",
+        "created_at": "2025-10-29T08:54:49.297722"
+    },
+    {
+        "id": 7,
+        "full_name": "john",
+        "username": "johndoe",
+        "email": "john@example.com",
+        "password": "5058221238466037956a1f8e5d2a3f33df88f14ac30875029e242112ac722c10",
+        "created_at": "2025-10-29T10:35:48.233494"
+    },
+    {
+        "id": 8,
+        "full_name": "johnlil",
+        "username": "johnlil",
+        "email": "john@gmail.com",
+        "password": "c24e7d6a04cffe130963fdb55b76b89884f777c667a125b368f4034a3b7290ab",
+        "created_at": "2025-10-29T10:36:37.574472"
+    },
+    {
+        "id": 9,
+        "full_name": "Vishal",
+        "username": "vishal_07",
+        "email": "vishal007@gmail.com",
+        "password": "d3cb13927f010717f485a60efc0bbf4d1b05ca491509032ff0eedc2a6f9471ce",
+        "created_at": "2025-10-29T18:40:16.231360"
+    },
+    {
+        "id": 10,
+        "full_name": "vishal",
+        "username": "vishal1",
+        "email": "vishalgb140@gmail.com",
+        "password": "ef797c8118f02dfb649607dd5d3f8c7623048c9c063d532cc95c5ed7a898a64f",
+        "created_at": "2025-10-29T07:10:35.307162"
+    }
+]

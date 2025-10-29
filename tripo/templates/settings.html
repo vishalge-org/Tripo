@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - Tripo</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f5f7fa; }
+
+        /* Sidebar - same style as dashboard */
+        .sidebar { position: fixed; left: 0; top: 0; width: 280px; height: 100vh; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 30px 20px; color: white; z-index: 1000; }
+        .sidebar-header { display: flex; align-items: center; gap: 15px; margin-bottom: 40px; padding-bottom: 30px; border-bottom: 1px solid rgba(255, 255, 255, 0.2); }
+        .logo { font-size: 36px; }
+        .logo-text h2 { font-size: 28px; font-weight: 700; }
+        .nav-menu { list-style: none; }
+        .nav-item { margin-bottom: 10px; }
+        .nav-link { display: flex; align-items: center; gap: 15px; padding: 15px 20px; color: white; text-decoration: none; border-radius: 10px; transition: all 0.3s ease; font-size: 15px; }
+        .nav-link:hover, .nav-link.active { background: rgba(255, 255, 255, 0.2); transform: translateX(5px); }
+        .nav-link i { font-size: 18px; width: 25px; }
+        .user-profile { position: absolute; bottom: 30px; left: 20px; right: 20px; padding: 20px; background: rgba(255, 255, 255, 0.15); border-radius: 15px; backdrop-filter: blur(10px); }
+        .user-info { display: flex; align-items: center; gap: 15px; margin-bottom: 15px; }
+        .user-avatar { width: 50px; height: 50px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #667eea; font-size: 20px; font-weight: 700; }
+
+        /* Main Content */
+        .main-content { margin-left: 280px; padding: 30px; }
+        .header { background: white; padding: 25px 30px; border-radius: 15px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05); margin-bottom: 30px; display: flex; justify-content: space-between; align-items: center; }
+        .header-title h1 { font-size: 28px; color: #333; }
+        .tabs { display: flex; gap: 10px; }
+        .tab-btn { padding: 10px 14px; border: none; border-radius: 8px; background: #e2e8f0; color: #64748b; font-weight: 600; cursor: pointer; transition: all 0.3s ease; }
+        .tab-btn.active { background: #667eea; color: #fff; }
++        .tab-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+
+        .card { background: white; padding: 25px; border-radius: 15px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05); margin-bottom: 20px; }
+        .section-title { font-size: 18px; color: #333; margin-bottom: 15px; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .form-group { display: flex; flex-direction: column; }
+        .form-group label { margin-bottom: 8px; color: #333; font-weight: 600; font-size: 14px; }
+        .form-control { width: 100%; padding: 12px 15px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 15px; transition: all 0.3s ease; }
+        .form-control:focus { outline: none; border-color: #667eea; box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1); }
+        .save-btn { margin-top: 10px; padding: 12px 18px; background: #667eea; color: white; border: none; border-radius: 10px; font-weight: 700; cursor: pointer; transition: all 0.3s ease; }
++        .save-btn:hover { background: #5568d3; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4); }
++        .theme-preview { margin-top: 15px; padding: 15px; background: #f8f9fa; border-radius: 8px; border: 2px dashed #e0e0e0; }
++        .theme-preview h4 { margin-bottom: 10px; color: #333; font-size: 14px; }
++        .theme-preview p { color: #666; font-size: 13px; line-height: 1.5; }
+
+        .alert { padding: 12px 16px; border-radius: 10px; margin-bottom: 15px; font-size: 14px; }
+        .alert-success { background: #d4edda; color: #155724; border-left: 4px solid #28a745; }
+        .alert-error { background: #f8d7da; color: #721c24; border-left: 4px solid #dc3545; }
+
+        @media (max-width: 968px) {
+            .sidebar { transform: translateX(-100%); }
+            .main-content { margin-left: 0; }
+            .form-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">✈️</div>
+            <div class="logo-text">
+                <h2>Tripo</h2>
+            </div>
+        </div>
+
+        <ul class="nav-menu">
+            <li class="nav-item">
+                <a href="{{ url_for('dashboard') }}" class="nav-link">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{{ url_for('analysis') }}" class="nav-link">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Analysis</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{{ url_for('reports') }}" class="nav-link">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Reports</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{{ url_for('settings') }}" class="nav-link active">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+            </li>
+        </ul>
+
+        <div class="user-profile">
+            <div class="user-info">
+                <div class="user-avatar">{{ user.full_name[0]|upper }}</div>
+                <div class="user-details">
+                    <h4>{{ user.full_name }}</h4>
+                    <p>@{{ user.username }}</p>
+                </div>
+            </div>
+            <form method="GET" action="{{ url_for('logout') }}">
+                <button type="submit" class="logout-btn" style="width:100%; padding:12px; background: rgba(255,255,255,0.2); border:none; color:white; border-radius:8px; cursor:pointer; font-size:14px; font-weight:600;">Logout</button>
+            </form>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="header">
+            <div class="header-title">
+                <h1>Settings</h1>
+            </div>
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="profile">Profile</button>
+                <button class="tab-btn" data-tab="security">Security</button>
+                <button class="tab-btn" data-tab="appearance">Appearance</button>
+            </div>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- Profile -->
+        <section class="card tab-content" id="tab-profile">
+            <div class="section-title">Profile</div>
+            <form method="POST" action="{{ url_for('settings_profile') }}">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" class="form-control" name="full_name" value="{{ profile.full_name }}" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Username</label>
+                        <input type="text" class="form-control" name="username" value="{{ profile.username }}" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" class="form-control" name="email" value="{{ profile.email }}" required>
+                    </div>
+                </div>
+                <button type="submit" class="save-btn">Save Profile</button>
+            </form>
+        </section>
+
+        <!-- Security -->
+        <section class="card tab-content" id="tab-security" style="display:none;">
+            <div class="section-title">Security</div>
+            <form method="POST" action="{{ url_for('settings_password') }}">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Current Password</label>
+                        <input type="password" class="form-control" name="current_password" required>
+                    </div>
+                    <div class="form-group">
+                        <label>New Password</label>
+                        <input type="password" class="form-control" name="new_password" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Confirm Password</label>
+                        <input type="password" class="form-control" name="confirm_password" required>
+                    </div>
+                </div>
+                <button type="submit" class="save-btn">Update Password</button>
+            </form>
+        </section>
+
+        <!-- Appearance -->
+        <section class="card tab-content" id="tab-appearance" style="display:none;">
+            <div class="section-title">Appearance</div>
+            <form method="POST" action="{{ url_for('settings_theme') }}" id="themeForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Theme Preference</label>
+                        <select name="theme" class="form-control" id="themeSelect" onchange="updateThemePreview()">
+                            <option value="light" {% if theme != 'dark' %}selected{% endif %}>Light Mode</option>
+                            <option value="dark" {% if theme == 'dark' %}selected{% endif %}>Dark Mode</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="theme-preview" id="themePreview">
+                    <h4>Current Theme: <span id="themeName">{{ theme|title }}</span></h4>
+                    <p id="themeDesc">{% if theme == 'dark' %}Dark mode reduces eye strain in low-light conditions.{% else %}Light mode provides a clean, bright interface for daytime use.{% endif %}</p>
+                </div>
+                <button type="submit" class="save-btn">💾 Save Theme</button>
+            </form>
+        </section>
+    </main>
+
+    <script>
+        const tabs = document.querySelectorAll('.tab-btn');
+        const views = {
+            profile: document.getElementById('tab-profile'),
+            security: document.getElementById('tab-security'),
+            appearance: document.getElementById('tab-appearance')
+        };
+        tabs.forEach(btn => btn.addEventListener('click', () => {
+            tabs.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            Object.values(views).forEach(v => v.style.display = 'none');
+            views[btn.dataset.tab].style.display = '';
+        }));
+
+        function updateThemePreview() {
+            const select = document.getElementById('themeSelect');
+            const name = document.getElementById('themeName');
+            const desc = document.getElementById('themeDesc');
+            const theme = select.value;
+            name.textContent = theme === 'dark' ? 'Dark' : 'Light';
+            desc.textContent = theme === 'dark' 
+                ? 'Dark mode reduces eye strain in low-light conditions and conserves battery on OLED displays.'
+                : 'Light mode provides a clean, bright interface optimized for daytime use.';
+        }
+
+        // Add form submission feedback
+        document.getElementById('themeForm')?.addEventListener('submit', function(e) {
+            const btn = this.querySelector('.save-btn');
+            const originalText = btn.textContent;
+            btn.textContent = '💾 Saving...';
+            btn.disabled = true;
+            setTimeout(() => {
+                btn.textContent = originalText;
+                btn.disabled = false;
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
+
+

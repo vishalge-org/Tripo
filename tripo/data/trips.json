@@ -1,0 +1,65 @@
+[
+    {
+        "id": 1,
+        "user_id": 5,
+        "name": "err",
+        "destination": "france",
+        "start_date": "2025-10-29",
+        "end_date": "2025-10-31",
+        "budget": "10000",
+        "members": [
+            "sujit",
+            "ant",
+            "vishal"
+        ],
+        "created_at": "2025-10-29T08:05:18.783343"
+    },
+    {
+        "id": 2,
+        "user_id": 6,
+        "name": "err",
+        "destination": "france",
+        "start_date": "2025-10-29",
+        "end_date": "2025-10-31",
+        "budget": "10000",
+        "members": [
+            "sujit",
+            "ant",
+            "vishal"
+        ],
+        "created_at": "2025-10-29T09:10:10.179175"
+    },
+    {
+        "id": 3,
+        "user_id": 9,
+        "name": "europe",
+        "destination": "paris",
+        "start_date": "2025-10-31",
+        "end_date": "2025-11-04",
+        "budget": "0.6",
+        "members": [
+            "sujit",
+            "ant",
+            "vishal"
+        ],
+        "invite_code": "luG70A6u-_d5rrL6PVN8nw",
+        "created_at": "2025-10-29T18:59:29.545999"
+    },
+    {
+        "id": 4,
+        "user_id": 10,
+        "name": "majaa",
+        "destination": "tada",
+        "start_date": "2025-10-30",
+        "end_date": "2025-10-31",
+        "budget": "10000",
+        "members": [
+            "vishal1",
+            "vijay",
+            "sujith",
+            "vishal"
+        ],
+        "invite_code": "wMMthGfMsyOH5INu6o0qZw",
+        "created_at": "2025-10-29T07:12:12.164369"
+    }
+]

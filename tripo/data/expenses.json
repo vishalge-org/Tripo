@@ -1,0 +1,42 @@
+[
+    {
+        "id": 1,
+        "trip_id": 4,
+        "date": "2025-10-30",
+        "amount": "500",
+        "payer": "vijay",
+        "category": "Food",
+        "description": "breakfast",
+        "created_at": "2025-10-29T07:40:52.604271"
+    },
+    {
+        "id": 2,
+        "trip_id": 4,
+        "date": "2025-10-30",
+        "amount": "1000",
+        "payer": "vijay",
+        "category": "Transport",
+        "description": "to destination",
+        "created_at": "2025-10-29T07:44:02.780611"
+    },
+    {
+        "id": 3,
+        "trip_id": 4,
+        "date": "2025-10-30",
+        "amount": "2000",
+        "payer": "vishal",
+        "category": "Accommodation",
+        "description": "hotel",
+        "created_at": "2025-10-29T07:50:56.329018"
+    },
+    {
+        "id": 4,
+        "trip_id": 4,
+        "date": "2025-10-31",
+        "amount": "6000",
+        "payer": "sujith",
+        "category": "Activities",
+        "description": "fun",
+        "created_at": "2025-10-29T07:51:59.888094"
+    }
+]

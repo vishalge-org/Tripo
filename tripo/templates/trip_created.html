@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Trip Created Successfully!</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f6f8fb;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            width: 550px;
+            margin: 60px auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            padding: 40px;
+        }
+        .success-icon {
+            text-align: center;
+            font-size: 60px;
+            color: #28a745;
+            margin-bottom: 20px;
+        }
+        h2 {
+            text-align: center;
+            color: #0056b3;
+            margin-bottom: 10px;
+        }
+        .trip-name {
+            text-align: center;
+            font-size: 24px;
+            color: #333;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+        .info-box {
+            background: #f8f9fa;
+            border-left: 4px solid #0056b3;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        .info-box strong {
+            color: #0056b3;
+        }
+        .invite-section {
+            background: #e7f3ff;
+            border: 2px dashed #0056b3;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 25px 0;
+        }
+        .invite-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #0056b3;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        .invite-link-container {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .invite-link {
+            flex: 1;
+            padding: 12px;
+            background: white;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-family: monospace;
+            font-size: 13px;
+            word-break: break-all;
+        }
+        .copy-btn {
+            padding: 12px 20px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+        .copy-btn:hover {
+            background: #0056b3;
+        }
+        .copy-btn.copied {
+            background: #28a745;
+        }
+        .share-options {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            justify-content: center;
+        }
+        .share-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .share-whatsapp {
+            background: #25D366;
+            color: white;
+        }
+        .share-email {
+            background: #EA4335;
+            color: white;
+        }
+        .members-list {
+            margin: 20px 0;
+        }
+        .member-item {
+            background: #f0f0f0;
+            padding: 8px 12px;
+            margin: 5px 0;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .member-icon {
+            color: #007bff;
+        }
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+        }
+        .btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+            text-decoration: none;
+            text-align: center;
+            display: block;
+        }
+        .btn-primary {
+            background: #28a745;
+            color: white;
+        }
+        .btn-primary:hover {
+            background: #1e7e34;
+        }
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+        .btn-secondary:hover {
+            background: #545b62;
+        }
+        .note {
+            font-size: 12px;
+            color: #666;
+            text-align: center;
+            margin-top: 15px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="success-icon">✓</div>
+    <h2>Trip Created Successfully!</h2>
+    <div class="trip-name">{{ trip.name }}</div>
+
+    <div class="info-box">
+        <strong>📍 Destination:</strong> {{ trip.destination }}<br>
+        <strong>📅 Duration:</strong> {{ trip.start_date }} to {{ trip.end_date }}<br>
+        <strong>💰 Budget:</strong> ₹{{ trip.budget }}
+    </div>
+
+    <div class="invite-section">
+        <div class="invite-title">🔗 Share this invite link with your trip members:</div>
+        
+        <div class="invite-link-container">
+            <div class="invite-link" id="inviteLink">{{ invite_link }}</div>
+            <button class="copy-btn" onclick="copyLink()">Copy</button>
+        </div>
+
+        <div class="share-options">
+            <button class="share-btn share-whatsapp" onclick="shareWhatsApp()">
+                <span>📱</span> WhatsApp
+            </button>
+            <button class="share-btn share-email" onclick="shareEmail()">
+                <span>✉️</span> Email
+            </button>
+        </div>
+    </div>
+
+    {% if trip.members %}
+    <div class="members-list">
+        <strong>Added Members ({{ trip.members|length }}):</strong>
+        {% for member in trip.members %}
+        <div class="member-item">
+            <span class="member-icon">👤</span>
+            <span>{{ member }}</span>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="action-buttons">
+        <a href="{{ url_for('trip_details', trip_id=trip.id) }}" class="btn btn-primary">View Trip Details</a>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Go to Dashboard</a>
+    </div>
+
+    <div class="note">
+        💡 Save this invite link! You can also find it in the trip details page.
+    </div>
+</div>
+
+<script>
+    function copyLink() {
+        const linkText = document.getElementById('inviteLink').textContent;
+        navigator.clipboard.writeText(linkText).then(() => {
+            const btn = document.querySelector('.copy-btn');
+            btn.textContent = 'Copied!';
+            btn.classList.add('copied');
+            setTimeout(() => {
+                btn.textContent = 'Copy';
+                btn.classList.remove('copied');
+            }, 2000);
+        });
+    }
+
+    function shareWhatsApp() {
+        const link = document.getElementById('inviteLink').textContent;
+        const message = `Hey! Join me on our trip to {{ trip.destination }}! 🌴\n\nTrip: {{ trip.name }}\nDates: {{ trip.start_date }} to {{ trip.end_date }}\n\nClick here to join: ${link}`;
+        const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
+        window.open(whatsappUrl, '_blank');
+    }
+
+    function shareEmail() {
+        const link = document.getElementById('inviteLink').textContent;
+        const subject = encodeURIComponent(`Join our trip: {{ trip.name }}`);
+        const body = encodeURIComponent(`Hi!\n\nYou're invited to join our trip to {{ trip.destination }}!\n\nTrip Details:\n- Name: {{ trip.name }}\n- Dates: {{ trip.start_date }} to {{ trip.end_date }}\n- Budget: ₹{{ trip.budget }}\n\nClick the link below to join:\n${link}\n\nSee you there!`);
+        window.location.href = `mailto:?subject=${subject}&body=${body}`;
+    }
+</script>
+</body>
+</html>

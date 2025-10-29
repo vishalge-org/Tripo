@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Trip Analysis - Expense Tracker</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .header {
+            background: white;
+            padding: 20px 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .header h1 {
+            color: #667eea;
+            font-size: 28px;
+        }
+        .nav-links a {
+            margin-left: 15px;
+            padding: 10px 20px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        .nav-links a:hover {
+            background: #5568d3;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .no-trips {
+            background: white;
+            padding: 60px;
+            text-align: center;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        .no-trips-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+        .trip-analysis-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        .trip-header {
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 20px;
+            margin-bottom: 25px;
+        }
+        .trip-title {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .trip-meta {
+            color: #666;
+            font-size: 14px;
+        }
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .stat-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            border-radius: 12px;
+            color: white;
+        }
+        .stat-box.green {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+        }
+        .stat-box.orange {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        .stat-box.blue {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+        .stat-label {
+            font-size: 12px;
+            opacity: 0.9;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .stat-value {
+            font-size: 26px;
+            font-weight: bold;
+        }
+        .section-title {
+            font-size: 18px;
+            color: #333;
+            margin: 30px 0 20px 0;
+            padding-left: 15px;
+            border-left: 4px solid #667eea;
+            font-weight: 600;
+        }
+        .members-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .member-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            border: 2px solid #e9ecef;
+            transition: all 0.3s;
+        }
+        .member-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        .member-card.overpaid {
+            border-left: 5px solid #28a745;
+            background: #f1f9f3;
+        }
+        .member-card.underpaid {
+            border-left: 5px solid #dc3545;
+            background: #fef1f2;
+        }
+        .member-card.balanced {
+            border-left: 5px solid #007bff;
+            background: #f0f7ff;
+        }
+        .member-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        .member-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        .member-name {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+        }
+        .member-stats {
+            display: grid;
+            gap: 10px;
+        }
+        .member-stat-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .member-stat-row:last-child {
+            border-bottom: none;
+        }
+        .stat-label-sm {
+            color: #666;
+            font-size: 13px;
+        }
+        .stat-value-sm {
+            font-weight: 600;
+            color: #333;
+        }
+        .positive {
+            color: #28a745;
+        }
+        .negative {
+            color: #dc3545;
+        }
+        .team-summary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+        .team-summary h3 {
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+        .team-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+        .team-stat {
+            text-align: center;
+            padding: 15px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+        }
+        .team-stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .team-stat-label {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+        .badge.overpaid {
+            background: #d4edda;
+            color: #155724;
+        }
+        .badge.underpaid {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        .badge.balanced {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 Trip Analysis Dashboard</h1>
+            <div class="nav-links">
+                <a href="{{ url_for('dashboard') }}">🏠 Dashboard</a>
+                <a href="{{ url_for('reports') }}">📄 Reports</a>
+                <a href="{{ url_for('logout') }}">🚪 Logout</a>
+            </div>
+        </div>
+
+        {% if not analysis_data %}
+        <div class="no-trips">
+            <div class="no-trips-icon">📊</div>
+            <h2>No Trip Data Available</h2>
+            <p style="color: #666; margin-top: 10px;">Create a trip and add expenses to see detailed analysis!</p>
+        </div>
+        {% else %}
+            {% for data in analysis_data %}
+            <div class="trip-analysis-card">
+                <div class="trip-header">
+                    <div class="trip-title">{{ data.trip.name }}</div>
+                    <div class="trip-meta">
+                        📍 {{ data.trip.destination }} | 
+                        📅 {{ data.trip.start_date }} to {{ data.trip.end_date }} | 
+                        👥 {{ data.num_members }} member{{ 's' if data.num_members != 1 else '' }}
+                    </div>
+                </div>
+
+                <!-- Overall Statistics -->
+                <div class="overview-grid">
+                    <div class="stat-box">
+                        <div class="stat-label">Total Budget</div>
+                        <div class="stat-value">₹{{ "%.2f"|format(data.total_budget) }}</div>
+                    </div>
+                    <div class="stat-box orange">
+                        <div class="stat-label">Total Spent</div>
+                        <div class="stat-value">₹{{ "%.2f"|format(data.total_spent) }}</div>
+                    </div>
+                    <div class="stat-box {% if data.total_remaining >= 0 %}green{% else %}red{% endif %}">
+                        <div class="stat-label">Remaining</div>
+                        <div class="stat-value">₹{{ "%.2f"|format(data.total_remaining) }}</div>
+                    </div>
+                    <div class="stat-box blue">
+                        <div class="stat-label">Per Person Budget</div>
+                        <div class="stat-value">₹{{ "%.2f"|format(data.per_person_budget) }}</div>
+                    </div>
+                </div>
+
+                <!-- Team Summary -->
+                <div class="team-summary">
+                    <h3>👥 Team Financial Summary</h3>
+                    <div class="team-stats">
+                        <div class="team-stat">
+                            <div class="team-stat-value">₹{{ "%.2f"|format(data.equal_split) }}</div>
+                            <div class="team-stat-label">Equal Share Per Person</div>
+                        </div>
+                        <div class="team-stat">
+                            <div class="team-stat-value">₹{{ "%.2f"|format(data.per_person_remaining) }}</div>
+                            <div class="team-stat-label">Remaining Per Person</div>
+                        </div>
+                        <div class="team-stat">
+                            <div class="team-stat-value">{{ data.num_members }}</div>
+                            <div class="team-stat-label">Total Members</div>
+                        </div>
+                        <div class="team-stat">
+                            <div class="team-stat-value">{{ "%.1f"|format((data.total_spent/data.total_budget*100) if data.total_budget > 0 else 0) }}%</div>
+                            <div class="team-stat-label">Budget Used</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Individual Member Analysis -->
+                <div class="section-title">💰 Individual Member Analysis</div>
+                <div class="members-grid">
+                    {% for member in data.member_analysis %}
+                    <div class="member-card {{ member.status }}">
+                        <div class="member-header">
+                            <div class="member-avatar">{{ member.name[0].upper() }}</div>
+                            <div>
+                                <div class="member-name">
+                                    {{ member.name }}
+                                    <span class="badge {{ member.status }}">
+                                        {% if member.status == 'overpaid' %}OVERPAID
+                                        {% elif member.status == 'underpaid' %}UNDERPAID
+                                        {% else %}BALANCED{% endif %}
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="member-stats">
+                            <div class="member-stat-row">
+                                <span class="stat-label-sm">💳 Contributed</span>
+                                <span class="stat-value-sm">₹{{ "%.2f"|format(member.contributed) }}</span>
+                            </div>
+                            <div class="member-stat-row">
+                                <span class="stat-label-sm">⚖️ Equal Share</span>
+                                <span class="stat-value-sm">₹{{ "%.2f"|format(member.equal_share) }}</span>
+                            </div>
+                            <div class="member-stat-row">
+                                <span class="stat-label-sm">📊 Difference</span>
+                                <span class="stat-value-sm {% if member.difference > 0 %}positive{% elif member.difference < 0 %}negative{% endif %}">
+                                    {% if member.difference > 0 %}+{% endif %}₹{{ "%.2f"|format(member.difference) }}
+                                </span>
+                            </div>
+                            <div class="member-stat-row">
+                                <span class="stat-label-sm">💰 Budget Remaining</span>
+                                <span class="stat-value-sm {% if member.remaining_budget >= 0 %}positive{% else %}negative{% endif %}">
+                                    ₹{{ "%.2f"|format(member.remaining_budget) }}
+                                </span>
+                            </div>
+                        </div>
+
+                        {% if member.difference > 100 %}
+                        <div style="margin-top: 15px; padding: 10px; background: #d4edda; border-radius: 8px; font-size: 12px; color: #155724;">
+                            ✓ {{ member.name }} should receive ₹{{ "%.2f"|format(member.difference) }} from others
+                        </div>
+                        {% elif member.difference < -100 %}
+                        <div style="margin-top: 15px; padding: 10px; background: #f8d7da; border-radius: 8px; font-size: 12px; color: #721c24;">
+                            ⚠ {{ member.name }} needs to contribute ₹{{ "%.2f"|format(member.difference|abs) }} more
+                        </div>
+                        {% else %}
+                        <div style="margin-top: 15px; padding: 10px; background: #d1ecf1; border-radius: 8px; font-size: 12px; color: #0c5460;">
+                            ✓ {{ member.name }}'s contribution is balanced
+                        </div>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endfor %}
+        {% endif %}
+    </div>
+</body>
+</html>

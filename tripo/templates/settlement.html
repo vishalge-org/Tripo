@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settlement - Trip Tracker</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            color: #11998e;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .currency-toggle {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .currency-btn {
+            padding: 12px 30px;
+            border: 2px solid #11998e;
+            background: white;
+            color: #11998e;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 1em;
+        }
+
+        .currency-btn.active {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .currency-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(17, 153, 142, 0.4);
+        }
+
+        .summary-card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            margin-bottom: 30px;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .summary-item {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 15px;
+        }
+
+        .summary-icon {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .summary-value {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #333;
+            margin: 5px 0;
+        }
+
+        .summary-label {
+            color: #666;
+            font-size: 0.95em;
+        }
+
+        .section-title {
+            font-size: 1.8em;
+            color: #333;
+            margin-bottom: 20px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .settlements-grid {
+            display: grid;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .settlement-card {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.3s ease;
+            border-left: 5px solid #11998e;
+        }
+
+        .settlement-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .settlement-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex: 1;
+        }
+
+        .avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8em;
+            color: white;
+            font-weight: bold;
+        }
+
+        .person-details {
+            flex: 1;
+        }
+
+        .person-name {
+            font-size: 1.3em;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .transaction-flow {
+            color: #666;
+            font-size: 0.95em;
+        }
+
+        .arrow {
+            font-size: 2em;
+            color: #11998e;
+            margin: 0 10px;
+        }
+
+        .amount-badge {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 15px;
+            font-size: 1.5em;
+            font-weight: bold;
+            box-shadow: 0 5px 20px rgba(17, 153, 142, 0.3);
+        }
+
+        .amount-badge.owes {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .status-badge {
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 600;
+            margin-left: 15px;
+        }
+
+        .status-badge.pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-badge.settled {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-settle {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+        }
+
+        .btn-remind {
+            background: #f0f0f0;
+            color: #666;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .no-settlements {
+            text-align: center;
+            padding: 60px 20px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .no-settlements-icon {
+            font-size: 5em;
+            margin-bottom: 20px;
+        }
+
+        .no-settlements h3 {
+            color: #333;
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+
+        .no-settlements p {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .back-btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(17, 153, 142, 0.4);
+            font-size: 1.1em;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(17, 153, 142, 0.6);
+        }
+
+        @media (max-width: 768px) {
+            .settlement-card {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .settlement-info {
+                flex-direction: column;
+            }
+
+            .arrow {
+                transform: rotate(90deg);
+            }
+
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .amount-badge {
+                margin-top: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>💸 Settlement Summary</h1>
+            <p>Who owes whom - Simple and clear</p>
+            <div class="currency-toggle">
+                <button class="currency-btn active" onclick="toggleCurrency('INR')">₹ INR</button>
+                <button class="currency-btn" onclick="toggleCurrency('USD')">$ USD</button>
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <h2 class="section-title">📊 Trip Overview</h2>
+            <div class="summary-grid">
+                <div class="summary-item">
+                    <div class="summary-icon">💰</div>
+                    <div class="summary-value" id="totalExpense">₹45,250</div>
+                    <div class="summary-label">Total Expense</div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-icon">👥</div>
+                    <div class="summary-value">4</div>
+                    <div class="summary-label">Members</div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-icon">🎯</div>
+                    <div class="summary-value" id="perPerson">₹11,312</div>
+                    <div class="summary-label">Per Person</div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-icon">✅</div>
+                    <div class="summary-value">2/3</div>
+                    <div class="summary-label">Settled</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <h2 class="section-title">🔄 Pending Settlements</h2>
+            <div class="settlements-grid">
+                <div class="settlement-card">
+                    <div class="settlement-info">
+                        <div class="amount-badge" data-inr="2150" data-usd="25.81">₹2,150</div>
+                        <span class="status-badge pending">Pending</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <h2 class="section-title">✅ Settled Transactions</h2>
+            <div class="settlements-grid">
+                <div class="settlement-card" style="opacity: 0.7;">
+                    <div class="settlement-info">
+                        <div class="avatar">A</div>
+                        <div class="person-details">
+                            <div class="person-name">Amit</div>
+                            <div class="transaction-flow">
+                                Paid to 
+                                <span class="arrow">→</span>
+                                <strong>You</strong>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="amount-badge" data-inr="1500" data-usd="18">₹1,500</div>
+                        <span class="status-badge settled">Settled</span>
+                    </div>
+                </div>
+
+                <div class="settlement-card" style="opacity: 0.7;">
+                    <div class="settlement-info">
+                        <div class="avatar">S</div>
+                        <div class="person-details">
+                            <div class="person-name">Sneha</div>
+                            <div class="transaction-flow">
+                                <strong>You</strong>
+                                <span class="arrow">→</span>
+                                Paid to
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="amount-badge" data-inr="950" data-usd="11.40">₹950</div>
+                        <span class="status-badge settled">Settled</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 40px;">
+            <a href="/dashboard" class="back-btn">← Back to Dashboard</a>
+        </div>
+    </div>
+
+    <script>
+        let currentCurrency = 'INR';
+        const exchangeRate = 83.33;
+
+        function toggleCurrency(currency) {
+            currentCurrency = currency;
+            const buttons = document.querySelectorAll('.currency-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            const amounts = document.querySelectorAll('.amount-badge');
+            amounts.forEach(amount => {
+                const inr = parseFloat(amount.dataset.inr);
+                const usd = parseFloat(amount.dataset.usd);
+                
+                if (currency === 'INR') {
+                    amount.textContent = `₹${inr.toLocaleString('en-IN')}`;
+                } else {
+                    amount.textContent = `${usd.toFixed(2)}`;
+                }
+            });
+
+            const totalExpense = document.getElementById('totalExpense');
+            const perPerson = document.getElementById('perPerson');
+            
+            if (currency === 'INR') {
+                totalExpense.textContent = '₹45,250';
+                perPerson.textContent = '₹11,312';
+            } else {
+                totalExpense.textContent = '$543.11';
+                perPerson.textContent = '$135.78';
+            }
+        }
+
+        function markSettled(button) {
+            const card = button.closest('.settlement-card');
+            const statusBadge = card.querySelector('.status-badge');
+            
+            statusBadge.textContent = 'Settled';
+            statusBadge.classList.remove('pending');
+            statusBadge.classList.add('settled');
+            
+            card.style.opacity = '0.7';
+            button.disabled = true;
+            button.textContent = '✓ Settled';
+            button.style.opacity = '0.6';
+            
+            // Show success message
+            const originalText = button.textContent;
+            button.textContent = '✓ Settlement Recorded!';
+            setTimeout(() => {
+                button.textContent = originalText;
+            }, 2000);
+        }
+    </script>
+</body>
+</html>avatar">R</div>
+                        <div class="person-details">
+                            <div class="person-name">Rahul</div>
+                            <div class="transaction-flow">
+                                Owes to 
+                                <span class="arrow">→</span>
+                                <strong>You</strong>
+                            </div>
+                            <div class="action-buttons">
+                                <button class="btn btn-settle" onclick="markSettled(this)">Mark as Settled</button>
+                                <button class="btn btn-remind">Send Reminder</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="amount-badge owes" data-inr="3850" data-usd="46.21">₹3,850</div>
+                        <span class="status-badge pending">Pending</span>
+                    </div>
+                </div>
+
+                <div class="settlement-card">
+                    <div class="settlement-info">
+                        <div class="avatar">P</div>
+                        <div class="person-details">
+                            <div class="person-name">Priya</div>
+                            <div class="transaction-flow">
+                                <strong>You</strong>
+                                <span class="arrow">→</span>
+                                Owe to
+                            </div>
+                            <div class="action-buttons">
+                                <button class="btn btn-settle" onclick="markSettled(this)">Mark as Settled</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="amount-badge owes" 
